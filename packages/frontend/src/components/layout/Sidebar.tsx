@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect } from 'react';
 import { useUIStore } from '@/stores/uiStore';
 import { useTaskStore } from '@/stores/taskStore';
 import {
-  ClipboardCheck, Settings, List, Kanban, CalendarDays,
+  Settings, List, Kanban, CalendarDays,
   PanelLeftClose, PanelLeft, Plus, Tag, LayoutDashboard, Inbox,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -71,12 +71,7 @@ function SidebarContent({ isCollapsed, onToggle, onClose }: SidebarContentProps)
       >
         {!isCollapsed && (
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <div
-              className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
-              style={{ background: 'var(--color-primary)' }}
-            >
-              <ClipboardCheck className="w-3.5 h-3.5" style={{ color: 'var(--color-primary-foreground)' }} />
-            </div>
+            <img src="/favicon.svg" alt="" className="w-7 h-7 rounded-lg shrink-0" />
             <span
               data-sidebar-label
               className="font-semibold truncate"

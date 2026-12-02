@@ -1,4 +1,4 @@
-const CACHE = 'wf-v1';
+const CACHE = 'wf-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 
