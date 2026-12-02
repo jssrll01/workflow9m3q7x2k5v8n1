@@ -42,8 +42,8 @@ function EmptyState({ message, sub }: { message: string; sub: string }) {
       // Entrance
       gsap.fromTo(
         children,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, ease: 'power2.out', clearProps: 'transform,opacity' },
+        { opacity: 0 },
+        { opacity: 1, duration: 0.2, stagger: 0.04, ease: 'power2.out', clearProps: 'transform,opacity' },
       );
 
       // Breathing float on icon

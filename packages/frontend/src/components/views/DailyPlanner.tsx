@@ -29,7 +29,7 @@ function StatBadge({ icon, label, value, color, bg, delay }: StatBadgeProps) {
       start: 'top 92%',
       once: true,
       onEnter: () => {
-        gsap.fromTo(el, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', delay });
+        gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: 'power2.out', delay });
       },
     });
     return () => trigger.kill();

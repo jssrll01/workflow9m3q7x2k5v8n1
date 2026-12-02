@@ -61,7 +61,7 @@ export function TasksPage() {
   }, [tasks, filters]);
 
   return (
-    <div className="space-y-4 h-full">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-2 py-4 sm:px-6 sm:py-6 h-full">
       <TaskFilters />
 
       <Suspense fallback={<ViewSkeleton />}>
