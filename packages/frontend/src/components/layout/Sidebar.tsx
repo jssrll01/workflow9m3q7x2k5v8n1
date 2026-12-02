@@ -11,10 +11,15 @@ import { useState } from 'react';
 import { TASK_COLORS } from '@workflow/shared';
 import { Input } from '@/components/ui/input';
 import gsap from '@/lib/gsap';
+import { GitBranch, CalendarRange, AlignJustify, Bell } from 'lucide-react';
 
 const navItems = [
   { to: '/', icon: Inbox, label: 'Inbox' },
   { to: '/planner', icon: LayoutDashboard, label: 'Today' },
+  { to: '/workflows', icon: GitBranch, label: 'Workflows' },
+  { to: '/schedule', icon: CalendarRange, label: 'Schedule' },
+  { to: '/timeline', icon: AlignJustify, label: 'Timeline' },
+  { to: '/notifications', icon: Bell, label: 'Notifications' },
   { to: '/settings', icon: Settings, label: 'Settings' },
 ];
 
@@ -146,7 +151,7 @@ function SidebarContent({ isCollapsed, onToggle, onClose }: SidebarContentProps)
         )}
         <div className="space-y-0.5">
           {navItems.map(({ to, icon: Icon, label }) => {
-            const isActive = location.pathname === to;
+            const isActive = to === '/' ? location.pathname === '/' : location.pathname.startsWith(to);
             return (
               <Link key={to} to={to} onClick={handleNavClick}>
                 <div
