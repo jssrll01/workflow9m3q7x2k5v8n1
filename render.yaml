@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: workflow
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+    disk:
+      name: workflow-data
+      mountPath: /data
+      sizeGB: 1

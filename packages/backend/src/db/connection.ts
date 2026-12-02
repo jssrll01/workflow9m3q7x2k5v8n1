@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// In production, use the mounted Fly.io volume at /data
+// In production, use the mounted disk at /data
 // In development, use the local data directory
 const DB_PATH =
   process.env.NODE_ENV === 'production'
