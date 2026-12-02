@@ -25,7 +25,7 @@ interface UIStore {
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+  if (theme === 'dark') {
     root.classList.add('dark');
   } else {
     root.classList.remove('dark');
@@ -35,7 +35,7 @@ function applyTheme(theme: Theme) {
 export const useUIStore = create<UIStore>()(
   persist(
     (set) => ({
-      theme: 'system',
+      theme: 'light',
       activeView: 'list',
       sidebarCollapsed: false,
       isMobileDrawerOpen: false,
@@ -44,7 +44,8 @@ export const useUIStore = create<UIStore>()(
       isTaskFormOpen: false,
       taskFormDefaults: null,
 
-      setTheme: (theme) => {
+      setTheme: (input) => {
+        const theme: Theme = input === 'dark' ? 'dark' : 'light';
         applyTheme(theme);
         set({ theme });
       },
@@ -64,7 +65,7 @@ export const useUIStore = create<UIStore>()(
       name: 'workflow-ui',
       partialize: (s) => ({ theme: s.theme, activeView: s.activeView, sidebarCollapsed: s.sidebarCollapsed }),
       onRehydrateStorage: () => (state) => {
-        if (state) applyTheme(state.theme);
+        if (state) state.setTheme(state.theme === 'dark' ? 'dark' : 'light');
       },
     },
   ),

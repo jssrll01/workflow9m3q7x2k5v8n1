@@ -2,7 +2,7 @@ import { useRef, useCallback, useEffect } from 'react';
 import { useUIStore } from '@/stores/uiStore';
 import { useTaskStore } from '@/stores/taskStore';
 import {
-  CheckSquare, Settings, List, Kanban, CalendarDays,
+  ClipboardCheck, Settings, List, Kanban, CalendarDays,
   PanelLeftClose, PanelLeft, Plus, Tag, LayoutDashboard, Inbox,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -75,7 +75,7 @@ function SidebarContent({ isCollapsed, onToggle, onClose }: SidebarContentProps)
               className="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
               style={{ background: 'var(--color-primary)' }}
             >
-              <CheckSquare className="w-3.5 h-3.5" style={{ color: 'var(--color-primary-foreground)' }} />
+              <ClipboardCheck className="w-3.5 h-3.5" style={{ color: 'var(--color-primary-foreground)' }} />
             </div>
             <span
               data-sidebar-label

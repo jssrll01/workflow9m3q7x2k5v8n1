@@ -5,24 +5,7 @@ export function useTheme() {
   const { theme, setTheme } = useUIStore();
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-    function handleChange() {
-      if (theme === 'system') {
-        const root = document.documentElement;
-        if (mediaQuery.matches) {
-          root.classList.add('dark');
-        } else {
-          root.classList.remove('dark');
-        }
-      }
-    }
-
-    mediaQuery.addEventListener('change', handleChange);
-    // Apply on mount
-    handleChange();
-
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
 
   return { theme, setTheme };

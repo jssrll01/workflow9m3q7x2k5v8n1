@@ -1,9 +1,8 @@
 import type { Task } from '@workflow/shared';
-import { TaskStatus, PRIORITY_ORDER } from '@workflow/shared';
-import { useTaskStore } from '@/stores/taskStore';
+import { TaskStatus } from '@workflow/shared';
 import { TaskCard } from '@/components/tasks/TaskCard';
 import { Button } from '@/components/ui/button';
-import { ArrowUpDown, ClipboardList } from 'lucide-react';
+import { ClipboardList } from 'lucide-react';
 import { AnimatePresence } from 'motion/react';
 import { useMemo, useState, useRef } from 'react';
 import { useGSAP } from '@gsap/react';
@@ -77,33 +76,13 @@ function EmptyState({ message, sub }: { message: string; sub: string }) {
 }
 
 export function ListView({ tasks, isLoading }: ListViewProps) {
-  const { sortBy, sortOrder, setSortBy, setSortOrder } = useTaskStore();
   const [groupBy, setGroupBy] = useState<GroupBy>('none');
   const listRef = useRef<HTMLDivElement>(null);
 
-  const sorted = useMemo(() => {
-    const arr = [...tasks];
-    arr.sort((a, b) => {
-      let cmp = 0;
-      switch (sortBy) {
-        case 'title':
-          cmp = a.title.localeCompare(b.title);
-          break;
-        case 'priority':
-          cmp = (PRIORITY_ORDER[a.priority] ?? 2) - (PRIORITY_ORDER[b.priority] ?? 2);
-          break;
-        case 'dueDate':
-          cmp = (a.dueDate || '9999').localeCompare(b.dueDate || '9999');
-          break;
-        case 'createdAt':
-        default:
-          cmp = b.createdAt.localeCompare(a.createdAt);
-          break;
-      }
-      return sortOrder === 'asc' ? cmp : -cmp;
-    });
-    return arr;
-  }, [tasks, sortBy, sortOrder]);
+  const sorted = useMemo(
+    () => [...tasks].sort((x, y) => y.createdAt.localeCompare(x.createdAt)),
+    [tasks],
+  );
 
   const groups = useMemo(() => {
     if (groupBy === 'none') return { All: sorted };
@@ -139,15 +118,6 @@ export function ListView({ tasks, isLoading }: ListViewProps) {
     { scope: listRef, dependencies: [sorted.length, isLoading] },
   );
 
-  function toggleSort(field: string) {
-    if (sortBy === field) {
-      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortBy(field);
-      setSortOrder('asc');
-    }
-  }
-
   if (isLoading) {
     return (
       <div className="space-y-1.5">
@@ -162,20 +132,7 @@ export function ListView({ tasks, isLoading }: ListViewProps) {
     <div className="space-y-4">
       {/* Controls */}
       <div className="flex items-center gap-1.5 flex-wrap">
-        <span className="text-[13px] text-[var(--color-text-tertiary)] font-medium mr-1">Sort:</span>
-        {['title', 'priority', 'dueDate', 'createdAt'].map((field) => (
-          <Button
-            key={field}
-            variant={sortBy === field ? 'secondary' : 'ghost'}
-            size="sm"
-            className="h-7 text-[13px] gap-1"
-            onClick={() => toggleSort(field)}
-          >
-            {field === 'dueDate' ? 'Due' : field === 'createdAt' ? 'Created' : field}
-            {sortBy === field && <ArrowUpDown className="h-3 w-3" />}
-          </Button>
-        ))}
-        <span className="text-[13px] text-[var(--color-text-tertiary)] font-medium ml-2 mr-1">Group:</span>
+        <span className="text-[13px] text-[var(--color-text-tertiary)] font-medium mr-1">Group:</span>
         {(['none', 'status', 'priority'] as GroupBy[]).map((g) => (
           <Button
             key={g}

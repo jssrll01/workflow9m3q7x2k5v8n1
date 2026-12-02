@@ -159,16 +159,7 @@ export function SettingsPanel() {
           </div>
         </SettingsSection>
 
-        {/* App info */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-center text-xs pb-4"
-          style={{ color: 'var(--color-text-disabled)' }}
-        >
-          WorkFlow — Focus. Flow. Finish.
-        </motion.p>
+        
       </div>
     </div>
   );

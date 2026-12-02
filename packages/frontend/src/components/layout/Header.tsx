@@ -3,7 +3,7 @@ import { useUIStore } from '@/stores/uiStore';
 import { useTimerStore } from '@/stores/timerStore';
 import { useTaskStore } from '@/stores/taskStore';
 import { Input } from '@/components/ui/input';
-import { Sun, Moon, Monitor, Plus, Search, Timer, Menu } from 'lucide-react';
+import { Sun, Moon, Plus, Search, Timer, Menu } from 'lucide-react';
 import { formatTimer } from '@/lib/utils';
 import type { Theme } from '@workflow/shared';
 
@@ -28,11 +28,11 @@ export function Header() {
   const activeTask = activeTimeEntry ? tasks.find((t) => t.id === activeTimeEntry.taskId) : null;
 
   function cycleTheme() {
-    const cycle: Record<Theme, Theme> = { light: 'dark', dark: 'system', system: 'light' };
-    setTheme(cycle[theme]);
+    const next: Theme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
   }
 
-  const ThemeIcon = theme === 'dark' ? Moon : theme === 'light' ? Sun : Monitor;
+  const ThemeIcon = theme === 'dark' ? Moon : Sun;
 
   return (
     <header
