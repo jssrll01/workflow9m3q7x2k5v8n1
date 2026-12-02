@@ -3,7 +3,7 @@ import type {
   PomodoroSession, TimeEntry, UserPreferences, ExportData,
 } from '@workflow/shared';
 
-const API_BASE = '/api';
+const API_BASE = (import.meta.env.VITE_API_URL ? String(import.meta.env.VITE_API_URL).replace(/\/+$/, '') : '') + '/api';
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

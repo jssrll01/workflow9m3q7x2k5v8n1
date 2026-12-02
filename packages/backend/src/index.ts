@@ -36,6 +36,18 @@ if (!isProduction) {
   );
 }
 
+if (isProduction && process.env.CORS_ORIGIN) {
+  // Static frontend on another origin (comma separated list)
+  app.use(
+    '*',
+    cors({
+      origin: process.env.CORS_ORIGIN.split(',').map((o) => o.trim()),
+      allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowHeaders: ['Content-Type', 'Authorization'],
+    })
+  );
+}
+
 // Health check
 app.get('/api/health', (c) => c.json({ status: 'ok' }));
 
