@@ -52,7 +52,7 @@ export function TimeTracker({ taskId, timeEntries }: TimeTrackerProps) {
                 style={{ color: 'var(--color-p1)' }}
               >
                 <span
-                  className="h-1.5 w-1.5 rounded-full animate-pulse"
+                  className="h-1.5 w-1.5 rounded-full "
                   style={{ background: 'var(--color-p1)' }}
                 />
                 {formatTimer(timeTrackingElapsed)}

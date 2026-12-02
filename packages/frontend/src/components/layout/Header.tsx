@@ -92,7 +92,7 @@ export function Header() {
             color: 'var(--color-primary, #6D56D4)',
           }}
         >
-          <Timer className="w-3.5 h-3.5 animate-pulse shrink-0" />
+          <Timer className="w-3.5 h-3.5  shrink-0" />
           <span className="truncate max-w-[100px] text-xs font-medium">{activeTask.title}</span>
           <span className="font-mono text-xs font-semibold">{formatTimer(timeTrackingElapsed)}</span>
         </div>

@@ -49,11 +49,11 @@ function EmptyState({ message, sub }: { message: string; sub: string }) {
       // Breathing float on icon
       if (iconRef.current) {
         gsap.to(iconRef.current, {
-          y: -6,
+          y: 0,
           duration: 2.5,
           ease: 'sine.inOut',
           yoyo: true,
-          repeat: -1,
+          repeat: 0,
         });
       }
     },

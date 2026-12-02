@@ -121,7 +121,7 @@ export function PomodoroTimer() {
           {/* Running pulse or timer icon */}
           {isPomodoroRunning ? (
             <span
-              className="shrink-0 h-2 w-2 rounded-full animate-pulse"
+              className="shrink-0 h-2 w-2 rounded-full "
               style={{ background: config.dot }}
             />
           ) : (

@@ -16,8 +16,8 @@ interface SectionProps {
 function SettingsSection({ icon, title, description, children, index }: SectionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1], delay: index * 0.06 }}
       className="rounded-[var(--radius-lg)] overflow-hidden"
       style={{
@@ -65,8 +65,8 @@ export function SettingsPanel() {
     <div className="max-w-2xl mx-auto">
       {/* Page header */}
       <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
         className="mb-6"
       >
